@@ -260,6 +260,38 @@ When ``USE_CELERY=True``, expired JWT refresh tokens are flushed from the
 database **once a day** at a random time. There is no opt-out, without it
 the token table grows monotonically.
 
+Ingredient ranking statistics
+-----------------------------
+
+``UPDATE_INGREDIENT_STATS_CELERY``
+  Default ``False``. Recomputes local ingredient usage statistics and ranking
+  scores daily at 03:00 in Celery's configured timezone (UTC by default).
+  Requires ``USE_CELERY=True``, a configured Celery worker and Celery Beat.
+  Apply the ``IngredientStats`` database migration before enabling this task.
+
+The task processes ingredients in batches of 500 by default. It counts distinct
+users who logged each ingredient and meal-plan items containing it, and checks
+for an image and additional weight units. Repeated runs update existing rows,
+including resetting counts when usage has been removed.
+
+The current scoring formula gives two points per distinct user, one per meal
+item, and half a point each for an image and additional weight units::
+
+    score = 2 * user_count + meal_item_count + 0.5 * has_image + 0.5 * has_units
+
+These statistics are shared across users of the local instance; they do not
+represent an individual user's search history. The task populates statistics
+without changing search ordering itself.
+
+To refresh statistics immediately without a running Celery worker, run the
+following from the backend checkout using its configured Django settings and
+migrated database:
+
+.. code-block:: bash
+
+    uv run python manage.py shell -c \
+      "from wger.nutrition.tasks import update_ingredient_stats_task; print(update_ingredient_stats_task())"
+
 JWT authentication
 ------------------
 
