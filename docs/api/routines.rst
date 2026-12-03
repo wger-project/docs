@@ -229,6 +229,22 @@ empty when creating the entry, the defaults from the user profile are
 copied in.
 
 
+Repetition units
+----------------
+
+The slot entry's ``repetition_unit`` is the ID of the unit for its
+repetition values. Look up that ID with
+``GET /api/v2/setting-repetitionunit/{id}/`` rather than assuming that
+every value is a rep count.
+
+From wger 2.5 onward, the unit response includes ``unit_type`` and
+``multiplier``. A ``TIME`` multiplier converts the selected unit to
+seconds, and a ``DISTANCE`` multiplier converts it to metres. For
+example, a value of 2 in the built-in Minutes unit (multiplier 60)
+represents 120 seconds. The multiplier may be null; don't assume a
+conversion when it or the unit type is missing.
+
+
 Progression rules
 -----------------
 
