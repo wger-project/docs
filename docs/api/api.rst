@@ -194,8 +194,9 @@ Filtering resources
 Filter list endpoints by appending query parameters: ``?<fieldname>=<value>``.
 Multiple filters are AND-joined: ``?<f1>=<v1>&<f2>=<v2>``.
 
-For boolean fields, pass ``True`` or ``False`` (case-sensitive); other
-values like ``1``, ``0`` or ``false`` are ignored.
+For boolean filters, use ``true`` or ``false``. For the exercise relation
+filters below, the values are case-insensitive and ``1``/``0`` also work.
+Unrecognized values leave these filters unset.
 
 Specifying multiple values for the same field (e.g., category 1 *or* 2) is
 not currently supported.
