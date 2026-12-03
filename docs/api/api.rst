@@ -200,4 +200,21 @@ values like ``1``, ``0`` or ``false`` are ignored.
 Specifying multiple values for the same field (e.g., category 1 *or* 2) is
 not currently supported.
 
+Exercise equipment and muscle filters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+Both ``/api/v2/exercise/`` and ``/api/v2/exerciseinfo/`` accept
+``equipment__isnull``, ``muscles__isnull`` and ``muscles_secondary__isnull``.
+These filters require a server with the `filter change from wger #2556
+<https://github.com/wger-project/wger/pull/2556>`_, which was merged after
+wger 2.7.
+
+For these filters, use ``true`` to find exercises without this relation and
+``false`` to find exercises with at least one related entry. For example,
+``/api/v2/exerciseinfo/?equipment__isnull=true`` lists exercises whose
+equipment field has no entries.
+
+An empty equipment field means no equipment is recorded; it does not mean
+that the exercise requires none. An explicit bodyweight entry counts as
+equipment data and will not match ``equipment__isnull=true``. To find
+exercises tagged with that entry, filter by its ID using ``equipment=<id>``.
