@@ -34,7 +34,8 @@ If you want to use your own, exising, web server, you need to make sure that
 the files are read and served under the right URLS. Take a look at our nginx.conf
 to see how this can look like.
 
-For more information, consult `django's documentation <https://docs.djangoproject.com/en/dev/ref/settings/#secure-proxy-ssl-header>`_.
+For more information, see `Django's static-file deployment guide
+<https://docs.djangoproject.com/en/6.0/howto/static-files/deployment/>`_.
 
 Email verification links
 ------------------------
