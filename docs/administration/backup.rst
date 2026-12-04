@@ -37,8 +37,12 @@ Automated backups
 
 The docker repository contains a script and a systemd timer for daily dumps in
 the ``backup`` folder. The script dumps the database in PostgreSQL's custom
-format and checks that the dump can be read. By default, we keep 7 daily,
-4 weekly, and 6 monthly dumps. The database keeps running while the backup is made.
+format and checks that ``pg_restore --list`` can read the archive's table of
+contents before keeping the file. This does not verify that the data can be
+restored. Test a separate restore before relying on the backups.
+
+By default, we keep 7 daily, 4 weekly, and 6 monthly dumps. The database
+keeps running while the backup is made.
 
 .. code-block:: bash
 
