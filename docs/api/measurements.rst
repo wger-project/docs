@@ -431,11 +431,14 @@ group by the unit an entry was stored in.
           "min": "80.10", "max": "80.90"}]
 
     ``bucket`` is ``auto`` (the default), ``hour``, ``day``, ``week`` or
-    ``month``, where ``auto`` picks the finest unit that keeps the series
-    under ``max_points`` (200 by default). ``tz`` takes the IANA name of the
-    zone the buckets are cut in and defaults to the server's: the column is
-    UTC, and a reading taken after midnight belongs to the day the user had
-    it.
+    ``month``. With ``auto``, ``max_points`` (200 by default) is a target
+    for the number of distinct time buckets, not a limit on response rows.
+    If no unit meets the target, ``auto`` uses ``month``. Multiple categories
+    or stored units can also produce multiple rows for the same bucket.
+    An explicit ``bucket`` ignores ``max_points`` when grouping the results.
+    ``tz`` takes the IANA name of the zone the buckets are cut in and defaults
+    to the server's: the column is UTC, and a reading taken after midnight
+    belongs to the day the user had it.
 
 ``GET /api/v2/measurement/value-counts/``
     How often each value occurred and when it was measured last, which is
