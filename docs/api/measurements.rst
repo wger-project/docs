@@ -62,6 +62,17 @@ of its own, write into its components instead.
 restriction: a reading in the morning and one in the evening are two entries,
 and the components of one reading share their exact timestamp.
 
+To list readings for a local calendar day, use ``date__gte`` for the start
+of that day and ``date__lt`` for the start of the next day. Send timestamps
+with an explicit offset (or convert them to UTC) so the same instants are
+used even when the account's time zone differs. For example, March 8, 2026
+in New York uses these UTC bounds::
+
+    GET /api/v2/measurement/?date__gte=2026-03-08T05:00:00Z&date__lt=2026-03-09T04:00:00Z
+
+The bounds are 23 hours apart because daylight saving time starts that day.
+Use both local midnights rather than adding 24 hours to the start.
+
 The list is ordered by ``-date, -id``. The id is part of it because entries
 written by the health sync share a timestamp, and paging needs a total order
 to not skip or repeat rows.
