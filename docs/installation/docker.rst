@@ -22,6 +22,11 @@ section for common errors and how to fix them.
 
 Quickstart
 ----------
+Use a current Docker Compose plugin. Check your installed version with
+``docker compose version``. The production file uses the top-level Compose
+`include feature <https://docs.docker.com/compose/how-tos/multiple-compose-files/include/>`_,
+which the legacy ``docker-compose`` v1 command does not support.
+
 To start all services::
 
     docker compose up -d
