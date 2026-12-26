@@ -179,11 +179,12 @@ Three fields describe where an entry came from:
 ``extra_data``
     The provenance of the import, see above.
 
-``category``, ``source`` and ``external_id`` together are unique, which makes
-a re-import idempotent: an entry the importer already wrote is refused with a
-``400`` instead of duplicated, and the server can recompute a calculated
-category the same way. Filter on ``external_id`` to find an entry you wrote
-before, e.g. to change or delete it.
+When ``external_id`` is supplied and not null, the combination of
+``category``, ``source`` and ``external_id`` is unique. Reuse the same
+external ID when retrying an import: a repeated combination returns
+``400`` instead of creating another entry. If ``external_id`` is omitted
+or null, this check does not apply. To find a specific imported entry
+before updating or deleting it, filter by all three fields.
 
 Users can edit and delete imported entries. The clients warn them that the
 app an entry came from may overwrite the change: whether it does depends on
