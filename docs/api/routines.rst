@@ -382,6 +382,36 @@ A log can also have free-text ``notes`` for that one set (e.g. form cues
 or how it felt), independent of the notes of its session.
 
 
+Logging a workout without a routine
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+On wger 2.7 and later, send an authenticated
+``POST /api/v2/workoutsession/`` with the workout's start and end timestamps.
+Omit ``routine`` and ``day`` to leave the session unattached to a routine.
+
+.. code-block:: json
+
+    {
+        "datetime_start": "2026-04-08T09:00:00Z",
+        "datetime_end": "2026-04-08T09:35:00Z"
+    }
+
+Use the returned session UUID in an authenticated
+``POST /api/v2/workoutlog/`` to record a set. Replace the example UUID and
+exercise ID with your session and exercise. Passing the session explicitly
+keeps the set attached to that workout.
+
+.. code-block:: json
+
+    {
+        "session": "11111111-1111-4111-8111-111111111111",
+        "exercise": 1,
+        "date": "2026-04-08T09:12:00Z",
+        "repetitions": 8,
+        "weight": 20
+    }
+
+
 Computed endpoints
 ------------------
 
