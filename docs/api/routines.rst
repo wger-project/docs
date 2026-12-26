@@ -9,7 +9,10 @@ progression rules). This page explains how everything fits together. It
 is **not** a field reference: for the full request/response schemas of
 every endpoint, use ``/api/v2/schema/redoc/``.
 
-A routine has a maximum duration of 120 days.
+The routine API allows an end date up to 120 days after the start date.
+Both dates are included in the computed date sequences. A routine that
+starts and ends on the same date spans one calendar date; at the
+120-day limit, the sequence can span 121 calendar dates.
 
 
 Object hierarchy
