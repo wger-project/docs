@@ -13,7 +13,7 @@ reason, there are dummy data generator scripts for the different entry types::
   dummy-generator-nutrition
   dummy-generator-measurement-categories
   dummy-generator-measurements
-  dummy-generator-workout-plans
+  dummy-generator-routines
   dummy-generator-workout-diary
 
 Alternatively, you can just call ``dummy-generator`` which will in turn call
