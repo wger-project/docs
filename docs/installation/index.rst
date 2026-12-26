@@ -3,10 +3,12 @@
 Installation
 ============
 
-It is *very* recommended to use the Docker image for production: everything is
-already set up and configured, and it's what we use for the official wger.de
-server. The other installation paths exist for cases where Docker isn't an
-option, but they're not as extensively tested or are submitted by the community.
+For production, use the supplied stack in the :doc:`Docker Compose guide <docker>`
+rather than running the ``wger/server`` image by itself. The stack includes nginx
+to serve static files and uploaded media.
+
+The other installation paths exist for cases where Docker isn't an option,
+but they're not as extensively tested or are submitted by the community.
 
 .. toctree::
    :maxdepth: 1
