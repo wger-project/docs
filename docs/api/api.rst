@@ -134,11 +134,11 @@ refresh token for use with the headless auth surface.
 Pagination
 ----------
 
-By default lists are paginated at 20 elements per page. Override with
-``?limit=<n>``. There is no hard cap on the limit, but very large pages
-will be slow and may put load on the server. The response JSON contains
-``next`` and ``previous`` URLs for navigation, and ``count`` for the
-total number of results.
+Endpoints that use the default limit/offset pagination return 20 results
+per page. Use ``?limit=<n>`` to request a different page size. In wger 2.6
+and later, values larger than 999 are capped at 999. Follow the ``next``
+and ``previous`` URLs in the response to navigate; ``count`` reports the
+number of results.
 
 
 Rate limiting
