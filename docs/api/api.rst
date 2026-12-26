@@ -29,6 +29,16 @@ automatically from the code. The following (interactive) viewers are exposed:
 
 
 
+Exercise language filters
+-------------------------
+
+To list exercises that have an English translation, request
+``/api/v2/exerciseinfo/?language__code=en``. This filter selects exercises;
+it does not trim the ``translations`` array in each exercise. If you only
+need English text, keep the English entry from that array in your client.
+The older ``language`` parameter is not a filter on this endpoint.
+
+
 JWT Tokens
 ----------
 
