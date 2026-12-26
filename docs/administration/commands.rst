@@ -73,6 +73,15 @@ Here are some of the most important ones:
   retrieve the ingredients. This way is much slower, but is kept for backwards compatibility.
   The ``-async`` version will use Celery to perform the synchronization in the background.
 
+``update-ingredient-stats``
+  Options: `--batch-size` (default 500)
+
+  Recomputes the ingredient usage statistics (``IngredientStats``) used to rank
+  ingredient search results: equally good matches are ordered by their score,
+  and until statistics exist the previous ordering applies. The command runs
+  inline, so no Celery worker is needed. This is the manual counterpart to the
+  weekly ``update_ingredient_stats_task`` Celery task.
+
 ``sync-exercises``
   synchronizes the exercise database from the default wger instance to the local
   installation. This will also update categories, equipment, languages, muscles

@@ -260,6 +260,46 @@ When ``USE_CELERY=True``, expired JWT refresh tokens are flushed from the
 database **once a day** at a random time. There is no opt-out, without it
 the token table grows monotonically.
 
+Ingredient ranking statistics
+-----------------------------
+
+``UPDATE_INGREDIENT_STATS_CELERY``
+  Default ``False``. Recomputes local ingredient usage statistics and ranking
+  scores **weekly** on a random day of the week, at a random hour and minute.
+  Requires ``USE_CELERY=True``, a configured Celery worker and Celery Beat.
+  Apply the ``IngredientStats`` database migration before enabling this task.
+
+The task processes ingredients in batches of 500 by default. It counts the
+distinct users who logged an ingredient or have it in a nutrition plan, each
+weighted by how recently they used it (the weight halves every 365 days).
+Plans without an end date count at their most recent log activity, falling
+back to the plan start. Ingredients used by fewer than two distinct users get
+no statistics row. Repeated runs update existing rows, including removing
+rows whose usage has dropped below that threshold.
+
+The scoring formula is::
+
+    score = ln(1 + min(weighted_users, 20)) + 0.35 * has_units + 0.10 * has_image
+
+``weighted_users`` is the sum of the recency-weighted users, capped at 20 so a
+few staples can't entrench themselves at the top. Weight units (e.g. portions)
+weigh more than an image, since units make logging easier. Ingredients without
+a statistics row score 0.
+
+These statistics are shared across users of the local instance; they do not
+represent an individual user's search history. Ingredient search orders
+equally good matches by these scores; until statistics exist, the previous
+ordering applies. Fuzzy matches stay ordered by similarity, so a popular but
+poorly matching ingredient cannot jump ahead of a close typo match.
+
+To refresh statistics immediately without a running Celery worker, use the
+``update-ingredient-stats`` management command from the backend checkout
+(see :doc:`commands`):
+
+.. code-block:: bash
+
+    uv run ./manage.py update-ingredient-stats
+
 JWT authentication
 ------------------
 
