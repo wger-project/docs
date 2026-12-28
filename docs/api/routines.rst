@@ -415,3 +415,85 @@ calculated views of it:
 
 All five endpoints are cached server-side and invalidated when the
 underlying routine changes.
+
+
+Importing a routine from CSV
+----------------------------
+
+Since wger 2.8 a complete routine can be created from a CSV file. The import
+has two steps, so that the user can check the result before anything is
+saved:
+
+1. Send the file as ``file`` (multipart) to
+   ``/api/v2/routine/import-preview/``. The response contains the ``days`` of
+   the routine and the ``unmatched`` exercises. Nothing is saved.
+2. Set the missing exercises and send the ``days``, together with ``name``,
+   ``start`` and ``end``, as JSON to ``/api/v2/routine/import/``. This creates
+   a private routine, or nothing at all if something is invalid.
+
+``/api/v2/routine/import-template/`` returns an example file and
+``/api/v2/routine/import-exercises/`` a list of all exercise names.
+
+
+File format
+~~~~~~~~~~~
+
+Each row is one exercise, in the order of the workout:
+
+.. code-block:: text
+
+   day,exercise,sets,reps,reps_max,weight,weight_unit,rir,rest_seconds,superset,notes
+   Push,Bench Press,3,8,12,60,kg,2,120,,Pause at chest
+   Push,Lateral Raises,3,12,15,10,kg,,60,A,
+   Push,Triceps Pushdown,3,12,15,20,kg,,60,A,
+   Rest,,,,,,,,,,
+
+The columns ``day``, ``exercise``, ``sets`` and ``reps`` are required, all
+others can be left out.
+
+* Consecutive rows with the same ``day`` belong to the same day.
+* Consecutive rows with the same ``superset`` value form a superset.
+* A row with only a ``day`` is a rest day.
+* Without a ``weight_unit``, the one from the user profile is used.
+
+The file has to be UTF-8, with at most 1 MB and 200 rows. Commas, semicolons
+and tabs work as separators, and numbers can have a decimal comma.
+Progression rules can't be imported, add them to the routine afterwards.
+
+
+Matching exercises
+~~~~~~~~~~~~~~~~~~
+
+Exercises are matched by their exact name or alias, ignoring the case.
+Without a clear match, ``exercise`` is ``null`` and the name is listed with
+up to five suggestions::
+
+    "unmatched": [
+        {"name": "Squat", "suggestions": [{"id": 123, "name": "Squats"}]}
+    ]
+
+Set the chosen id in every entry with this ``exercise_name``. The import
+never creates new exercises.
+
+
+Errors
+~~~~~~
+
+If the file is invalid, the preview answers with a ``400`` and all errors
+that were found::
+
+    {
+        "errors": [
+            {
+                "row": 1,
+                "line_start": 2,
+                "line_end": 2,
+                "column": "sets",
+                "message": "Enter a whole number."
+            }
+        ]
+    }
+
+``row`` doesn't count the header and blank rows, the lines are the ones in
+the file. All of them except ``message`` can be ``null``, e.g. if the file is
+too large.
